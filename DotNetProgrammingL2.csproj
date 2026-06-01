@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="Lab01_BasicCalculation/Lab01_BasicCalculation.csproj" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="Lab02_DivisionByZeroCondition/Lab02_DivisionByZeroCondition.csproj" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="Lab03_GenericListDecimal/Lab03_GenericListDecimal.csproj" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="Lab04_AddRemoveFromList/Lab04_AddRemoveFromList.csproj" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="Lab05_AverageFromList/Lab05_AverageFromList.csproj" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="Lab06_ObjectArrayAndCasting/Lab06_ObjectArrayAndCasting.csproj" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="Lab07_PersonClassObject/Lab07_PersonClassObject.csproj" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="Lab08_ListOfPerson/Lab08_ListOfPerson.csproj" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="Lab09_ClassConstructorMethod/Lab09_ClassConstructorMethod.csproj" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="Lab10_InheritancePolymorphism/Lab10_InheritancePolymorphism.csproj" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="Lab11_InterfaceService/Lab11_InterfaceService.csproj" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="FinalProject_WorkoutTracker/FinalProject_WorkoutTracker.csproj" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+</Project>
