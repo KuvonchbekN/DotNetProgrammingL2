@@ -1,0 +1,165 @@
+@page
+@model HungryMonsterCatering.Pages.IndexModel
+@{
+    ViewData["Title"] = "Catering Analysis";
+}
+
+<section class="page-heading" aria-labelledby="page-title">
+    <div>
+        <p class="eyebrow">Contractor meal records</p>
+        <h1 id="page-title">Hungry Monster Catering Analysis</h1>
+        <p class="page-intro">Track annual meal purchases and identify the year with the most unique active companies.</p>
+    </div>
+    <div class="data-status" aria-label="Current record count">
+        <span class="status-number">@Model.Records.Count</span>
+        <span class="status-label">records in memory</span>
+    </div>
+</section>
+
+@if (Model.Message is not null)
+{
+    <div class="message message-@Model.MessageType" role="alert">
+        @Model.Message
+    </div>
+}
+
+<div class="workspace-grid">
+    <section class="entry-panel" aria-labelledby="entry-title">
+        <div class="section-heading">
+            <div>
+                <p class="section-number">01</p>
+                <h2 id="entry-title">Add catering record</h2>
+            </div>
+        </div>
+
+        <form method="post" asp-page-handler="Add" class="record-form" novalidate>
+            <div class="field-group">
+                <label asp-for="Year">Year</label>
+                <input asp-for="Year" type="number" />
+                <span asp-validation-for="Year" class="field-error"></span>
+            </div>
+
+            <div class="field-group field-wide">
+                <label asp-for="ClientName">Client / Company name</label>
+                <input asp-for="ClientName" type="text" placeholder="e.g. Google" autocomplete="organization" />
+                <span asp-validation-for="ClientName" class="field-error"></span>
+            </div>
+
+            <div class="field-group">
+                <label asp-for="MealsCount">Number of meals</label>
+                <input asp-for="MealsCount" type="number" />
+                <span asp-validation-for="MealsCount" class="field-error"></span>
+            </div>
+
+            <button type="submit" class="button button-primary">Add record</button>
+        </form>
+
+        <div class="secondary-actions" aria-label="Data actions">
+            <form method="post" asp-page-handler="LoadSample">
+                <button type="submit" class="button button-secondary">Load sample data</button>
+            </form>
+            <form method="post" asp-page-handler="Clear">
+                <button type="submit" class="button button-danger">Clear data</button>
+            </form>
+        </div>
+    </section>
+
+    <section class="analysis-panel" aria-labelledby="analysis-title">
+        <div class="section-heading">
+            <div>
+                <p class="section-number">02</p>
+                <h2 id="analysis-title">Analyze active companies</h2>
+            </div>
+        </div>
+
+        <p class="analysis-rule">A company counts once per year when its meal total is greater than zero. Duplicate names are matched without case differences.</p>
+
+        <form method="post" asp-page-handler="Analyze">
+            <button type="submit" class="button button-analysis">Analyze</button>
+        </form>
+
+        @if (Model.AnalysisResult is not null)
+        {
+            <div class="result-block" aria-live="polite">
+                <p class="result-label">Best year</p>
+                <p class="result-year">@Model.AnalysisResult.BestYear</p>
+                <p class="result-sentence">
+                    The year with the highest number of companies using catering services at least once is
+                    <strong>@Model.AnalysisResult.BestYear</strong>. Number of companies:
+                    <strong>@Model.AnalysisResult.CompanyCount</strong>.
+                </p>
+
+                @if (Model.AnalysisResult.HasTie)
+                {
+                    <p class="tie-note">
+                        There was a tie between years @string.Join(", ", Model.AnalysisResult.TiedYears).
+                        The smallest year was selected.
+                    </p>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="result-placeholder">
+                <span>No analysis yet</span>
+                <p>Add records or load the sample set, then run the analysis.</p>
+            </div>
+        }
+    </section>
+</div>
+
+<section class="records-section" aria-labelledby="records-title">
+    <div class="records-heading">
+        <div>
+            <p class="section-number">03</p>
+            <h2 id="records-title">Entered records</h2>
+        </div>
+        <span class="record-count">@Model.Records.Count total</span>
+    </div>
+
+    @if (Model.Records.Count == 0)
+    {
+        <div class="empty-state">
+            <p>No catering records have been entered.</p>
+        </div>
+    }
+    else
+    {
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th scope="col">Year</th>
+                        <th scope="col">Client / Company</th>
+                        <th scope="col" class="number-column">Meals</th>
+                        <th scope="col">Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var record in Model.Records)
+                    {
+                        <tr>
+                            <td class="year-cell">@record.Year</td>
+                            <td>@record.ClientName</td>
+                            <td class="number-column">@record.MealsCount</td>
+                            <td>
+                                @if (record.MealsCount > 0)
+                                {
+                                    <span class="activity-status active">Active</span>
+                                }
+                                else
+                                {
+                                    <span class="activity-status inactive">No use</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

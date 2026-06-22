@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Hungry Monster</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="site-header">
+        <div class="shell header-inner">
+            <a class="brand" asp-page="/Index" aria-label="Hungry Monster Catering home">
+                <span class="brand-mark" aria-hidden="true">HM</span>
+                <span>
+                    <strong>Hungry Monster</strong>
+                    <small>Catering operations</small>
+                </span>
+            </a>
+            <span class="header-meta">Data since 2015</span>
+        </div>
+    </header>
+
+    <main class="shell main-content">
+        @RenderBody()
+    </main>
+
+    <footer class="site-footer">
+        <div class="shell footer-inner">
+            <span>Hungry Monster Catering</span>
+            <span>In-memory analysis</span>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
